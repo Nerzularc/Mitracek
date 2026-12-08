@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MitraCek - Monitoring Bisnis Franchise</title>
+  <meta name="description" content="MitraCek: dasbor sederhana untuk memantau omzet, transaksi, biaya, laba, dan stok outlet franchise dan UMKM.">
+  <meta name="theme-color" content="#571ca8">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <!-- Chart.js lewat CDN. Jika gagal dimuat, script.js memakai grafik SVG cadangan. -->
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
+      <div class="brand">
+        <div class="brand-logo"><img src="logo.png" alt="Logo MitraCek" width="36" height="36"></div>
+        <div>
+          <strong>MitraCek</strong>
+          <span>Monitoring Franchise &amp; UMKM</span>
+        </div>
+      </div>
+      <nav class="nav" id="nav"></nav>
+      <div class="sidebar-foot">
+        <div class="storage-info" id="storage-info"></div>
+        <button type="button" class="btn btn-ghost btn-sm btn-block" id="btn-clear-demo"></button>
+        <button type="button" class="btn btn-soft-danger btn-sm btn-block" id="btn-reset"></button>
+      </div>
+    </aside>
+    <div class="overlay" id="overlay" hidden></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button type="button" class="icon-btn menu-btn" id="btn-menu" aria-label="Buka menu" aria-controls="sidebar" aria-expanded="false"></button>
+        <div class="topbar-title">
+          <h1 id="page-title">Dasbor</h1>
+          <p id="page-sub"></p>
+        </div>
+        <div class="topbar-controls">
+          <label class="role-picker">
+            <span>Peran</span>
+            <select id="role-select" class="input input-sm" aria-label="Simulasi peran pengguna"></select>
+          </label>
+          <label class="role-picker" id="manager-outlet-wrap" hidden>
+            <span>Outlet</span>
+            <select id="manager-outlet" class="input input-sm" aria-label="Outlet yang dikelola"></select>
+          </label>
+        </div>
+      </header>
+      <div class="banner" id="banner" hidden></div>
+      <main class="content" id="view" tabindex="-1">
+        <div class="empty"><strong>Memuat MitraCek...</strong></div>
+      </main>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <noscript>
+    <div style="padding:24px;font-family:sans-serif">MitraCek membutuhkan JavaScript. Aktifkan JavaScript di browser Anda.</div>
+  </noscript>
+</body>
+</html>
